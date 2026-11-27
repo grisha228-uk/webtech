@@ -139,8 +139,14 @@ function handleDishClick(event) {
 	const dish = dishes.find(d => d.keyword === dishKeyword);
 	if (!dish) return;
 
+	// Нормализуем категорию (преобразуем main_course и main-course в main)
+	let category = dish.category;
+	if (category === 'main_course' || category === 'main-course') {
+		category = 'main';
+	}
+
 	// Сохраняем выбранное блюдо в соответствующую категорию
-	selectedDishes[dish.category] = dish;
+	selectedDishes[category] = dish;
 
 	// Обновляем отображение заказа
 	updateOrderDisplay();

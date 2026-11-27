@@ -1,5 +1,47 @@
-// Массив блюд
-const dishes = [
+let dishes = [];
+
+// API конфигурация
+const API_URL = 'https://web-basics-api-gagashaggy.msk1.amvera.tech';
+const API_KEY = '2fcc0d0c-dcad-33fd-aaa1-1a563afbf423';
+
+// Функция для загрузки блюд через API
+async function loadDishes() {
+	try {
+		const response = await fetch(`${API_URL}/labs/api/dishes/default?api_key=${API_KEY}`);
+
+		if (!response.ok) {
+			throw new Error(`HTTP error! status: ${response.status}`);
+		}
+
+		const data = await response.json();
+		dishes = data;
+
+		// Отладочный вывод
+		console.log('Загружено блюд:', dishes.length);
+		console.log('Первые 3 блюда из API:', dishes.slice(0, 3));
+
+		// Проверим, сколько блюд каждой категории
+		const categories = {};
+		dishes.forEach(dish => {
+			categories[dish.category] = (categories[dish.category] || 0) + 1;
+		});
+		console.log('Блюд по категориям:', categories);
+
+		// Выведем ВСЕ блюда для отладки
+		console.log('=== ВСЕ БЛЮДА ===');
+		dishes.forEach(dish => {
+			console.log(`${dish.name} | category: ${dish.category} | keyword: ${dish.keyword}`);
+		});
+
+		return dishes;
+	} catch (error) {
+		console.error('Ошибка при загрузке блюд:', error);
+		return [];
+	}
+}
+
+// Старый массив блюд для справки (можно удалить после тестирования)
+const dishesBackup = [
 	// Супы
 	{
 		keyword: 'borch',
