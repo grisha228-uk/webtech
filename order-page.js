@@ -219,26 +219,113 @@ document.addEventListener('DOMContentLoaded', async function() {
             });
 
             // Подготовка данных перед отправкой
-            orderForm.addEventListener('submit', function() {
-                const orderData = Object.values(selectedDishes)
-                    .filter(dish => dish !== null)
-                    .map(dish => ({
-                        id: dish.id,
-                        name: dish.name,
-                        price: dish.price,
-                        category: dish.category
-                    }));
+            // Отправка заказа на сервер
+            orderForm.addEventListener('submit', async function(event) {
+                event.preventDefault();
 
-                const totalPrice = orderData.reduce(
-                    (sum, dish) => sum + Number(dish.price),
-                    0
-                );
+                const formData = new FormData(orderForm);
 
-                document.getElementById('order-data').value =
-                    JSON.stringify(orderData);
+                // Проверяем наличие обязательного напитка
+                if (!selectedDishes.drink) {
+                    alert('Для оформления заказа необходимо выбрать напиток.');
+                    return;
+                }
 
-                document.getElementById('order-total').value =
-                    totalPrice;
+                // Получаем выбранный способ доставки
+                const deliveryType = formData.get('delivery-time');
+
+                if (!deliveryType) {
+                    alert('Выберите способ доставки.');
+                    return;
+                }
+
+                // Формируем объект заказа
+                const orderData = {
+                    full_name: formData.get('name').trim(),
+                    email: formData.get('email').trim(),
+                    subscribe: formData.has('subscribe') ? 1 : 0,
+                    phone: formData.get('phone').trim(),
+                    delivery_address: formData.get('address').trim(),
+                    delivery_type: deliveryType === 'specific-time' ? 'by_time' : 'now',
+                    drink_id: selectedDishes.drink.id
+                };
+
+                // Добавляем необязательные блюда
+                if (selectedDishes.soup) {
+                    orderData.soup_id = selectedDishes.soup.id;
+                }
+
+                if (selectedDishes.main) {
+                    orderData.main_course_id = selectedDishes.main.id;
+                }
+
+                if (selectedDishes.salad) {
+                    orderData.salad_id = selectedDishes.salad.id;
+                }
+
+                if (selectedDishes.dessert) {
+                    orderData.dessert_id = selectedDishes.dessert.id;
+                }
+
+                // Добавляем время доставки, если выбран конкретный интервал
+                if (deliveryType === 'specific-time') {
+                    const deliveryTime = formData.get('time');
+
+                    if (!deliveryTime) {
+                        alert('Укажите время доставки.');
+                        return;
+                    }
+
+                    orderData.delivery_time = deliveryTime;
+                }
+
+                // Добавляем комментарий, если он заполнен
+                const comment = formData.get('comment');
+
+                if (comment && comment.trim()) {
+                    orderData.comment = comment.trim();
+                }
+
+                try {
+                    const response = await fetch(
+                        `${API_URL}/labs/api/orders?api_key=${API_KEY}`,
+                        {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(orderData)
+                        }
+                    );
+
+                    const result = await response.json();
+
+                    // Проверяем ответ сервера
+                    if (!response.ok || result.error) {
+                        throw new Error(result.error || 'Не удалось оформить заказ.');
+                    }
+                
+
+                    // Удаляем сохранённые блюда только после успешного ответа
+                    localStorage.removeItem('selectedDishIds');
+
+                    Object.keys(selectedDishes).forEach(category => {
+                        selectedDishes[category] = null;
+                    });
+
+                    updateOrderDishes();
+                    updateOrderDisplay();
+
+                    orderForm.reset();
+
+                    alert('Заказ успешно оформлен!');
+
+                    console.log('Заказ успешно отправлен:', result);
+
+                } catch (error) {
+                    console.error('Ошибка оформления заказа:', error);
+                    alert(`Ошибка оформления заказа: ${error.message}`);
+                }
             });
         }
 
