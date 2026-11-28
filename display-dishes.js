@@ -135,8 +135,16 @@ function displayDishes() {
 
 // Асинхронная функция для инициализации страницы
 async function initializePage() {
-	await loadDishes();
-	displayDishes();
+    await loadDishes();
+
+    // Восстанавливаем заказ из localStorage
+    restoreSelectedDishes();
+
+    // Отображаем блюда
+    displayDishes();
+
+    // Обновляем информацию о заказе
+    updateOrderDisplay();
 }
 
 // Запускаем загрузку и отображение блюд после загрузки страницы

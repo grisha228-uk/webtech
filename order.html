@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформить заказ - MichFOOD</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="lunch-styles.css">
+    <link rel="stylesheet" href="order-styles.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1 class="header__title">MichFOOD</h1>
+
+        <nav class="header__nav">
+            <a href="index.html" class="nav__link">О нас</a>
+            <a href="build-lunch.html" class="nav__link">Собрать ланч</a>
+            <a href="order.html" class="nav__link" id="active">Оформить заказ</a>
+            <a href="#contacts" class="nav__link">Контакты</a>
+        </nav>
+    </header>
+
+    <main class="main">
+
+        <!-- Состав заказа -->
+        <section class="order-dishes-section">
+
+            <h2 class="order-page__title">Состав заказа</h2>
+
+            <div id="order-dishes" class="order-dishes-grid">
+                <!-- Выбранные блюда добавляются через JavaScript -->
+            </div>
+
+        </section>
+
+        <!-- Оформление заказа -->
+        <section class="order-section">
+
+            <h2 class="order-section__title">Оформление заказа</h2>
+
+            <form class="order-form" id="order-form"
+                  action="https://httpbin.org/post"
+                  method="POST">
+                <input type="hidden" name="order" id="order-data">
+                <input type="hidden" name="total-price" id="order-total">    
+                <div class="order-form__container">
+
+                    <!-- Ваш заказ -->
+                    <div class="order-form__block">
+
+                        <h3 class="order-form__subtitle">Ваш заказ</h3>
+
+                        <div id="order-display">
+                            <!-- Состав заказа добавляется через JavaScript -->
+                        </div>
+
+                        <label for="comment" class="order-form__label">
+                            Комментарий к заказу
+                        </label>
+
+                        <textarea
+                            id="comment"
+                            name="comment"
+                            class="order-form__textarea"
+                            rows="4"></textarea>
+
+                    </div>
+
+                    <!-- Ваши данные -->
+                    <div class="order-form__block">
+
+                        <h3 class="order-form__subtitle">Ваши данные</h3>
+
+                        <label for="name" class="order-form__label">Имя</label>
+                        <input type="text" id="name" name="name"
+                            class="order-form__input" required>
+
+                        <label for="email" class="order-form__label">Email</label>
+                        <input type="email" id="email" name="email"
+                            class="order-form__input" required>
+
+                        <div class="order-form__checkbox-wrapper">
+                            <input type="checkbox" id="subscribe"
+                                name="subscribe" class="order-form__checkbox" checked>
+
+                            <label for="subscribe" class="order-form__checkbox-label">
+                                Получать информацию о скидках и акциях
+                            </label>
+                        </div>
+
+                        <label for="phone" class="order-form__label">
+                            Номер телефона
+                        </label>
+                        <input type="tel" id="phone" name="phone"
+                            class="order-form__input" required>
+
+                        <label for="address" class="order-form__label">
+                            Адрес доставки
+                        </label>
+                        <input type="text" id="address" name="address"
+                            class="order-form__input" required>
+
+                        <p class="order-form__hint">
+                            Доставка осуществляется только по Москве
+                        </p>
+
+                        <fieldset class="order-form__fieldset">
+
+                            <legend class="order-form__legend">
+                                Время доставки:
+                            </legend>
+
+                            <div class="order-form__radio-wrapper">
+                                <input type="radio" id="asap"
+                                    name="delivery-time" value="asap"
+                                    class="order-form__radio" required>
+
+                                <label for="asap" class="order-form__radio-label">
+                                    Как можно скорее
+                                </label>
+                            </div>
+
+                            <div class="order-form__radio-wrapper">
+                                <input type="radio" id="specific-time"
+                                    name="delivery-time" value="specific-time"
+                                    class="order-form__radio" required>
+
+                                <label for="specific-time" class="order-form__radio-label">
+                                    К указанному времени
+                                </label>
+                            </div>
+
+                        </fieldset>
+
+                        <label for="time" class="order-form__label">
+                            Укажите время доставки
+                        </label>
+
+                        <input type="time" id="time" name="time"
+                            class="order-form__input"
+                            min="07:00" max="23:00" step="300">
+
+                        <p class="order-form__hint">
+                            Доступное время доставки с 7:00 до 23:00
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="order-form__buttons">
+
+                    <button type="reset"
+                        class="order-form__button order-form__button--reset">
+                        Сбросить
+                    </button>
+
+                    <button type="submit"
+                        class="order-form__button order-form__button--submit">
+                        Отправить
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer id="contacts" class="footer">
+        <p class="footer__text">
+            Позвонить нам
+            <a href="tel:+79183169846" class="footer__link">
+                +7-918-316-98-46
+            </a>
+        </p>
+    </footer>
+
+    <script src="dishes.js"></script>
+    <script src="display-dishes.js"></script>
+    <script src="order-page.js"></script>
+
+</body>
+</html>

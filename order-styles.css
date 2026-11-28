@@ -1,0 +1,111 @@
+
+/* Заголовок страницы */
+.order-page__title {
+    margin: 20px 0 30px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #000;
+}
+
+/* Сетка выбранных блюд */
+.order-dishes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+/* Карточка выбранного блюда */
+.order-dish-card {
+    display: flex;
+    flex-direction: column;
+    padding: 30px 40px;
+    border-radius: 35px;
+    background-color: white;
+    filter: drop-shadow(17px 19px 24px rgba(0, 0, 0, 0.13));
+}
+
+/* Изображение */
+.order-dish-card__image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 30px;
+    margin-bottom: 15px;
+}
+
+/* Цена */
+.order-dish-card__price {
+    margin: 10px 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #000;
+}
+
+/* Название */
+.order-dish-card__name {
+    margin: 5px 0 10px;
+    font-size: 17px;
+    font-weight: 500;
+    color: #333;
+}
+
+/* Вес */
+.order-dish-card__weight {
+    margin: 10px 0 auto;
+    font-size: 15px;
+    color: #999;
+}
+
+/* Кнопка удаления */
+.order-dish-card__button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: #f1eee9;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.order-dish-card__button:hover {
+    background-color: tomato;
+    color: white;
+}
+
+/* Пустой заказ */
+.order-dishes-empty {
+    grid-column: 1 / -1;
+    padding: 25px;
+    background-color: #f9f9f9;
+    border-radius: 15px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.order-dishes-empty a {
+    color: tomato;
+    text-decoration: none;
+}
+
+.order-dishes-empty a:hover {
+    text-decoration: underline;
+}
+
+/* Адаптивность */
+@media (max-width: 800px) {
+    .order-dishes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .order-dishes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .order-dish-card {
+        padding: 25px;
+    }
+}

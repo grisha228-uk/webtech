@@ -21,7 +21,7 @@
 		<nav class="header__nav">
 			<a href="index.html" class="nav__link" title="Перейти">О нас</a>
 			<a href="build-lunch.html" class="nav__link" id="active">Собрать ланч</a>
-			<a href="#" class="nav__link">Заказы</a>
+			<a href="order.html" class="nav__link">Оформить заказ</a>
 			<a href="#contacts" class="nav__link">Контакты</a>
 		</nav>
 	</header>
@@ -178,71 +178,7 @@
 	</main>
 
 	<section class="order-section">
-		<h2 class="order-section__title">Сделать заказ</h2>
-		<form class="order-form" action="https://httpbin.org/post" method="POST">
-			<div class="order-form__container">
-
-				<!-- Блок "Ваш заказ" -->
-				<div class="order-form__block">
-					<h3 class="order-form__subtitle">Ваш заказ</h3>
-
-					<div id="order-display">
-						<p class="order-empty">Ничего не выбрано</p>
-					</div>
-
-					<label for="comment" class="order-form__label">Комментарий к заказу</label>
-					<textarea id="comment" name="comment" class="order-form__textarea" rows="4"></textarea>
-				</div>
-
-				<!-- Блок "Ваши данные" -->
-				<div class="order-form__block">
-					<h3 class="order-form__subtitle">Ваши данные</h3>
-
-					<label for="name" class="order-form__label">Имя</label>
-					<input type="text" id="name" name="name" class="order-form__input" required>
-
-					<label for="email" class="order-form__label">Email</label>
-					<input type="email" id="email" name="email" class="order-form__input" required>
-
-					<div class="order-form__checkbox-wrapper">
-						<input type="checkbox" id="subscribe" name="subscribe" class="order-form__checkbox" checked>
-						<label for="subscribe" class="order-form__checkbox-label">Получать информацию о скидках и акциях</label>
-					</div>
-
-					<label for="phone" class="order-form__label">Номер телефона</label>
-					<input type="tel" id="phone" name="phone" class="order-form__input" required>
-
-					<label for="address" class="order-form__label">Адрес доставки</label>
-					<input type="text" id="address" name="address" class="order-form__input" required>
-					<p class="order-form__hint">Доставка осуществляется только по Москве</p>
-
-					<fieldset class="order-form__fieldset">
-						<legend class="order-form__legend">Время доставки:</legend>
-
-						<div class="order-form__radio-wrapper">
-							<input type="radio" id="asap" name="delivery-time" value="asap" class="order-form__radio" required>
-							<label for="asap" class="order-form__radio-label">Как можно скорее</label>
-						</div>
-
-						<div class="order-form__radio-wrapper">
-							<input type="radio" id="specific-time" name="delivery-time" value="specific-time" class="order-form__radio" required>
-							<label for="specific-time" class="order-form__radio-label">К указанному времени</label>
-						</div>
-					</fieldset>
-
-					<label for="time" class="order-form__label">Укажите время доставки</label>
-					<input type="time" id="time" name="time" class="order-form__input" min="07:00" max="23:00" step="300">
-					<p class="order-form__hint">Доступное время доставки с 7:00 до 23:00</p>
-				</div>
-
-			</div>
-
-			<!-- Кнопки -->
-			<div class="order-form__buttons">
-				<button type="reset" class="order-form__button order-form__button--reset">Сбросить</button>
-				<button type="submit" class="order-form__button order-form__button--submit">Отправить</button>
-			</div>
-		</form>
+    	<a href="order.html" class="order-form__button order-form__button--submit">Перейти к оформлению заказа</a>
 	</section>
 
 	<footer id="contacts" class="footer">

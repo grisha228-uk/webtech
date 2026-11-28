@@ -8,10 +8,43 @@ const selectedDishes = {
 	salad: null,
 	dessert: null
 };
+// Сохранение ID выбранных блюд в localStorage
+function saveSelectedDishes() {
+    const selectedIds = Object.values(selectedDishes)
+        .filter(dish => dish !== null)
+        .map(dish => dish.id);
 
+    localStorage.setItem('selectedDishIds', JSON.stringify(selectedIds));
+}
+
+// Восстановление выбранных блюд из localStorage
+function restoreSelectedDishes() {
+    const savedIds = JSON.parse(localStorage.getItem('selectedDishIds')) || [];
+
+    // Сбрасываем текущий выбор
+    Object.keys(selectedDishes).forEach(category => {
+        selectedDishes[category] = null;
+    });
+
+    // Восстанавливаем блюда по их ID
+    savedIds.forEach(id => {
+        const dish = dishes.find(d => d.id === id);
+
+        if (dish) {
+            let category = dish.category;
+
+            if (category === 'main_course' || category === 'main-course') {
+                category = 'main';
+            }
+
+            selectedDishes[category] = dish;
+        }
+    });
+}
 // Функция для обновления отображения заказа
 function updateOrderDisplay() {
 	const orderDisplay = document.getElementById('order-display');
+	if (!orderDisplay) return;
 
 	// Проверяем, выбрано ли хотя бы одно блюдо
 	const hasSelection = selectedDishes.soup || selectedDishes.main || selectedDishes.drink || selectedDishes.salad || selectedDishes.dessert;
@@ -148,18 +181,23 @@ function handleDishClick(event) {
 	// Сохраняем выбранное блюдо в соответствующую категорию
 	selectedDishes[category] = dish;
 
+	saveSelectedDishes();
 	// Обновляем отображение заказа
 	updateOrderDisplay();
 }
 
-// Функция для сброса заказа
+
 function resetOrder() {
-	selectedDishes.soup = null;
-	selectedDishes.main = null;
-	selectedDishes.drink = null;
-	selectedDishes.salad = null;
-	selectedDishes.dessert = null;
-	updateOrderDisplay();
+    selectedDishes.soup = null;
+    selectedDishes.main = null;
+    selectedDishes.drink = null;
+    selectedDishes.salad = null;
+    selectedDishes.dessert = null;
+
+    // Удаляем сохранённые блюда
+    localStorage.removeItem('selectedDishIds');
+
+    updateOrderDisplay();
 }
 
 // Добавляем обработчик события после загрузки страницы
