@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказы - MichFOOD</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="orders-styles.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1 class="header__title">MichFOOD</h1>
+
+        <nav class="header__nav">
+            <a href="index.html" class="nav__link">О нас</a>
+            <a href="build-lunch.html" class="nav__link">Собрать ланч</a>
+            <a href="order.html" class="nav__link">Оформить заказ</a>
+            <a href="orders.html" class="nav__link" id="active">Заказы</a>
+            <a href="#contacts" class="nav__link">Контакты</a>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section class="orders-section">
+            <h2 class="orders-section__title">История заказов</h2>
+
+            <div class="orders-list" id="orders-list">
+                <p>Загрузка заказов...</p>
+            </div>
+            <!-- Модальное окно с подробностями заказа -->
+            <div class="modal" id="details-modal">
+                <div class="modal__content">
+                    <button type="button" class="modal__close" id="details-close">
+                        &times;
+                    </button>
+
+                    <h2 class="modal__title">Информация о заказе</h2>
+
+                    <div id="details-content"></div>
+
+                    <button type="button" class="modal__button" id="details-ok">
+                        Ок
+                    </button>
+                </div>
+            </div>
+
+            <!-- Модальное окно редактирования заказа -->
+            <div class="modal" id="edit-modal">
+                <div class="modal__content">
+                    <button type="button" class="modal__close" id="edit-close">
+                        &times;
+                    </button>
+
+                    <h2 class="modal__title">Редактирование заказа</h2>
+
+                    <form id="edit-form">
+                        <label for="edit-full-name">ФИО:</label>
+                        <input type="text" id="edit-full-name" required>
+
+                        <label for="edit-email">Email:</label>
+                        <input type="email" id="edit-email" required>
+
+                        <label for="edit-phone">Телефон:</label>
+                        <input type="tel" id="edit-phone" required>
+
+                        <label for="edit-address">Адрес доставки:</label>
+                        <input type="text" id="edit-address" required>
+
+                        <label for="edit-delivery-type">Способ доставки:</label>
+                        <select id="edit-delivery-type" required>
+                            <option value="now">Как можно скорее</option>
+                            <option value="by_time">К определённому времени</option>
+                        </select>
+
+                        <label for="edit-delivery-time">Время доставки:</label>
+                        <input
+                            type="time"
+                            id="edit-delivery-time"
+                            min="07:00"
+                            max="23:00"
+                            step="300"
+                        >
+
+                        <label for="edit-comment">Комментарий:</label>
+                        <textarea id="edit-comment" rows="3"></textarea>
+
+                        <div class="modal__actions">
+                            <button type="submit" class="modal__button">
+                                Сохранить
+                            </button>
+
+                            <button type="button" class="modal__button" id="edit-cancel">
+                                Отмена
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+                        <!-- Модальное окно подтверждения удаления -->
+            <div class="modal" id="delete-modal">
+                <div class="modal__content">
+                    <button type="button" class="modal__close" id="delete-close">
+                        &times;
+                    </button>
+
+                    <h2 class="modal__title">Удаление заказа</h2>
+
+                    <p id="delete-message">
+                        Вы действительно хотите удалить этот заказ?
+                    </p>
+
+                    <div class="modal__actions">
+                        <button type="button" class="modal__button" id="delete-confirm">
+                            Удалить
+                        </button>
+
+                        <button type="button" class="modal__button" id="delete-cancel">
+                            Отмена
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer id="contacts" class="footer">
+        <p class="footer__text">
+            Позвонить нам
+            <a href="tel:+79183169846" class="footer__link">+7-918-316-98-46</a>
+        </p>
+    </footer>
+
+    <script src="dishes.js"></script>
+    <script src="orders.js"></script>
+
+</body>
+</html>
+```
